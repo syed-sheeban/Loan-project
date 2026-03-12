@@ -4,6 +4,8 @@ from datetime import datetime
 
 from app.api import loan_routes, user_routes
 from app.connection.config import settings
+from app.database.database import engine
+from app.models import user_model, loan_model
 
 app = FastAPI(
     title="Loan Management System API",
@@ -12,6 +14,10 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc"
 )
+
+# Create database tables
+user_model.Base.metadata.create_all(bind=engine)
+loan_model.Base.metadata.create_all(bind=engine)
 
 # CORS for React frontend
 app.add_middleware(
