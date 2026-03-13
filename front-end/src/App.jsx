@@ -1,20 +1,28 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// import './App.css'
+// import Navbar from './Components/Navbar'
+// import Hero from './Components/Hero'
+
+// function App() {
+//   return (
+// <div>
+//       {/* <Navbar /> */}
+//       <Hero />
+   
+//     </div>
+//   )
+// }
+
+// export default App
+
+import Hero from "./Components/Hero";
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  return (
+  return(
     <>
-       <div className="h-screen flex items-center justify-center bg-green-900">
-      <h1 className="text-5xl text-white font-bold">
-        Tailwind v4 Working 🚀
-      </h1>
-    </div>
+     <Hero />;
     </>
+  
   )
 }
 
-export default App
+export default App;
